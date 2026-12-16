@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+import { getDemoConfig } from '../services/requests'
 
 interface AIGenerateButtonProps {
     onGenerate: (payload: { text: string; count: number }) => Promise<void> | void
@@ -6,10 +8,13 @@ interface AIGenerateButtonProps {
 
 export default function AIGenerateButton({ onGenerate }: AIGenerateButtonProps) {
     const [showModal, setShowModal] = useState(false);
+    const [enabled, setEnabled] = useState(false);
+    useEffect(() => { getDemoConfig().then(config => setEnabled(config.aiEnabled)).catch(() => setEnabled(false)) }, []);
     const [content, setContent] = useState('')
     const [count, setCount] = useState(5)
 
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     const handleGenerate = async () => {
         if (!content.trim()) {
@@ -18,6 +23,7 @@ export default function AIGenerateButton({ onGenerate }: AIGenerateButtonProps) 
         }
 
         setLoading(true);
+        setError(null);
 
         try {
             await onGenerate({ text: content, count })
@@ -25,8 +31,8 @@ export default function AIGenerateButton({ onGenerate }: AIGenerateButtonProps) 
             setContent('')
             setCount(5)
         } catch (error) {
-            console.error('Failed to generate flashcards:', error)
-            alert('Failed to generate flashcards. Please try again.')
+            const detail = error as { response?: { data?: { message?: string } }; message?: string }
+            setError(detail.response?.data?.message || detail.message || 'AI is unavailable. You can create cards manually.')
         } finally {
             setLoading(false)
         }
@@ -37,18 +43,22 @@ export default function AIGenerateButton({ onGenerate }: AIGenerateButtonProps) 
             <button
                 type="button"
                 onClick={() => setShowModal(true)}
+                disabled={!enabled}
+                title={enabled ? 'Generate a draft from public learning material' : 'AI is optional and not configured. Create cards manually.'}
                 className="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all font-medium shadow-md hover:shadow-lg flex items-center gap-2"
             >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
-                Generate with AI
+                {enabled ? 'Generate with AI' : 'AI unavailable · add cards manually'}
             </button>
 
             {showModal && (
                 <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
                     <div className="card max-w-3xl w-full animate-scale-in">
                         <div className="card-body">
+                            <p className="text-sm text-neutral-600 mb-4">Optional free-tier AI: submit only public learning material. Text is sent to Google and may be used to improve its products. Generated answers need review.</p>
+                            {error && <p role="alert" className="alert-error mb-4">{error}</p>}
                             <div className="flex items-center gap-3 mb-6">
                                 <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
                                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -66,9 +76,9 @@ export default function AIGenerateButton({ onGenerate }: AIGenerateButtonProps) 
                                 <input
                                     type="number"
                                     min={1}
-                                    max={20}
+                                    max={10}
                                     value={count}
-                                    onChange={(e) => setCount(Math.max(1, Math.min(20, Number(e.target.value) || 1)))}
+                                    onChange={(e) => setCount(Math.max(1, Math.min(10, Number(e.target.value) || 1)))}
                                     className="form-input"
                                     disabled={loading}
                                 />

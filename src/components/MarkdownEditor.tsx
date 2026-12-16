@@ -1,8 +1,10 @@
 import 'easymde/dist/easymde.min.css'
+import DOMPurify from 'dompurify'
+import { getDemoConfig } from '../services/requests'
 import EasyMDE from 'easymde'
 import CodeMirror from 'codemirror'
 import SimpleMDE from 'react-simplemde-editor'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Options } from 'easymde'
 
 interface MarkdownEditorProps {
@@ -69,7 +71,7 @@ function decoratePreviewImages(html: string, plainText: string, resolveImageSrc?
 
 export default function MarkdownEditor({ value, onChange, onImageUpload, onImageRemove, resolveImageSrc }: MarkdownEditorProps) {
     const fileInputRef = useRef<HTMLInputElement | null>(null)
-    const pendingEditorRef = useRef<any>(null)
+    const pendingEditorRef = useRef<EasyMDE | null>(null)
     const codemirrorRef = useRef<CodeMirror.Editor | null>(null)
     const imageMarkersRef = useRef<Array<CodeMirror.TextMarker & { __markdownImageSource?: string }>>([])
     const valueRef = useRef(value)
@@ -78,6 +80,8 @@ export default function MarkdownEditor({ value, onChange, onImageUpload, onImage
     const onImageRemoveRef = useRef(onImageRemove)
     const resolveImageSrcRef = useRef(resolveImageSrc)
     const [isUploadingImage, setIsUploadingImage] = useState(false)
+    const [uploadsEnabled, setUploadsEnabled] = useState(false)
+    useEffect(() => { getDemoConfig().then(config => setUploadsEnabled(config.uploadsEnabled)).catch(() => setUploadsEnabled(false)) }, [])
 
     useEffect(() => {
         valueRef.current = value
@@ -234,7 +238,8 @@ export default function MarkdownEditor({ value, onChange, onImageUpload, onImage
         event.target.value = ''
     }
 
-    const insertImageAtCursor = async (selectedFile: File, editor?: CodeMirror.Editor | null) => {
+    const insertImageAtCursor = useCallback(async (selectedFile: File, editor?: CodeMirror.Editor | null) => {
+        if (!uploadsEnabled) { alert('Image uploads are disabled on this demo. Text cards still work.'); return }
         if (!selectedFile) {
             return
         }
@@ -261,7 +266,7 @@ export default function MarkdownEditor({ value, onChange, onImageUpload, onImage
         } finally {
             setIsUploadingImage(false)
         }
-    }
+    }, [uploadsEnabled])
 
     useEffect(() => {
         const codemirror = codemirrorRef.current
@@ -271,7 +276,7 @@ export default function MarkdownEditor({ value, onChange, onImageUpload, onImage
         }
 
         const handlePaste = (_editor: CodeMirror.Editor, event: ClipboardEvent) => {
-            if (isUploadingImage) {
+            if (isUploadingImage || !uploadsEnabled) {
                 return
             }
 
@@ -297,7 +302,7 @@ export default function MarkdownEditor({ value, onChange, onImageUpload, onImage
         return () => {
             codemirror.off('paste', handlePaste)
         }
-    }, [isUploadingImage])
+    }, [isUploadingImage, uploadsEnabled, insertImageAtCursor])
 
     useEffect(() => {
         const handleWindowPaste = (event: ClipboardEvent) => {
@@ -330,7 +335,7 @@ export default function MarkdownEditor({ value, onChange, onImageUpload, onImage
         return () => {
             window.removeEventListener('paste', handleWindowPaste, true)
         }
-    }, [isUploadingImage])
+    }, [isUploadingImage, uploadsEnabled, insertImageAtCursor])
 
     const options: Options = useMemo(() => {
         return {
@@ -342,7 +347,7 @@ export default function MarkdownEditor({ value, onChange, onImageUpload, onImage
                     ? (this as { parent: { markdown: (text: string) => string } }).parent.markdown(plainText)
                     : (EasyMDE.prototype as unknown as { markdown: (text: string) => string }).markdown(plainText)
 
-                return decoratePreviewImages(renderedHtml, plainText, resolveImageSrcRef.current)
+                return DOMPurify.sanitize(decoratePreviewImages(renderedHtml, plainText, resolveImageSrcRef.current))
             },
             toolbar: [
                 'bold',           // **bold**
@@ -357,7 +362,7 @@ export default function MarkdownEditor({ value, onChange, onImageUpload, onImage
                 {
                     name: 'upload-image',
                     action: (editor) => {
-                        if (isUploadingImage) {
+                        if (isUploadingImage || !uploadsEnabled) {
                             return
                         }
 
@@ -376,14 +381,15 @@ export default function MarkdownEditor({ value, onChange, onImageUpload, onImage
             ],
             minHeight: '200px',
         }
-    }, [])
+    }, [isUploadingImage, uploadsEnabled])
 
     return (
         <div className="border border-neutral-300 rounded-lg overflow-hidden" onClick={handlePreviewClick}>
             <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/*"
+                disabled={!uploadsEnabled}
+                accept="image/png,image/jpeg,image/webp"
                 className="hidden"
                 onChange={(event) => void handleImageSelection(event)}
             />
@@ -395,6 +401,7 @@ export default function MarkdownEditor({ value, onChange, onImageUpload, onImage
                     codemirrorRef.current = instance
                 }}
             />
+            {onImageUpload && !uploadsEnabled && <p className="text-xs text-neutral-500 px-3 py-2">Image uploads are optional and disabled until storage is configured.</p>}
             {isUploadingImage && (
                 <div className="border-t border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-600">
                     Uploading image to storage...

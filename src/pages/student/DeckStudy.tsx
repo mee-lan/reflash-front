@@ -3,7 +3,8 @@ import { useDispatch } from "react-redux";
 import type { Deck, FlashCard as FlashCardType } from "../../types";
 import { useNavigate, useParams, Link } from "react-router-dom";
 
-import { FlashCard, RelativeTime } from "../../components";
+import FlashCard from '../../components/FlashCard'
+import RelativeTime from '../../components/RelativeTime'
 import { deckAPI, flashcardAPI } from "../../services/api";
 import { Scheduler, formatNextDue } from "../../services/scheduler";
 import { invalidateProgress } from "../../store/progressSlice";
@@ -60,7 +61,7 @@ export default function DeckStudy() {
             window.removeEventListener('beforeunload', handleBeforeUnload)
             syncProgress()
         }
-    }, [])
+    }, [dispatch])
 
     useEffect(() => {
 
@@ -82,8 +83,8 @@ export default function DeckStudy() {
                 setDeck(fetchedDeck)
                 setCards(fetchedCards)
 
-                console.log("Fetched deck:", fetchedDeck)
-                console.log("Fetched cards:", fetchedCards)
+
+
 
                 if (fetchedCards.length > 0) {
                     const sched = new Scheduler(fetchedDeck.id, fetchedDeck.crt, fetchedCards, 0)
@@ -269,7 +270,7 @@ export default function DeckStudy() {
             {/* Flashcard Area */}
             <div className="container-custom py-12">
                 {currentCard ? (
-                    <FlashCard card={currentCard} onRate={handleRating} buttonValues={schedulerRef.current?.getButtonValues(currentCard)} />
+                    <FlashCard key={`${currentCard.id}-${currentCard.reps}`} card={currentCard} onRate={handleRating} buttonValues={schedulerRef.current?.getButtonValues(currentCard)} />
                 ) : (
                     <div className="text-center py-12">No cards due for review!</div>
                 )}

@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useReactToPrint } from "react-to-print";
 import { deckAPI, flashcardAPI } from "../../services/api";
-import { MarkdownEditor } from "../../components";
+import MarkdownEditor from '../../components/MarkdownEditor'
 import MarkdownViewer from "../../components/MarkdownViewer";
 import type { Deck } from "../../types";
 

@@ -2,7 +2,7 @@ import { useEffect } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import type { AppDispatch, RootState } from "../../store/store"
 import { fetchProgressStats } from "../../store/progressSlice"
-import { RelativeTime } from "../../components"
+import RelativeTime from '../../components/RelativeTime'
 
 export default function Progress() {
   const dispatch = useDispatch<AppDispatch>()

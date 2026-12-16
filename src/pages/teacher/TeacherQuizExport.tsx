@@ -1,14 +1,14 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useReactToPrint } from "react-to-print";
-import { MarkdownEditor } from "../../components";
+import MarkdownEditor from '../../components/MarkdownEditor'
 import MarkdownViewer from "../../components/MarkdownViewer";
 
 export default function TeacherQuizExport() {
     const location = useLocation();
     const navigate = useNavigate();
     
-    const [markdownContent, setMarkdownContent] = useState("");
+    const [markdownContent, setMarkdownContent] = useState(() => (location.state as { markdown?: string } | null)?.markdown || "");
     const printRef = useRef<HTMLDivElement>(null);
     
     const handlePrint = useReactToPrint({
@@ -27,9 +27,7 @@ export default function TeacherQuizExport() {
 
     useEffect(() => {
         const state = location.state as { markdown?: string };
-        if (state && state.markdown) {
-            setMarkdownContent(state.markdown);
-        } else {
+        if (!state?.markdown) {
             // Redirect back if no markdown content is found in state
             navigate('/teacher/quiz');
         }

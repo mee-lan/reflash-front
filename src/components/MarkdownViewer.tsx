@@ -1,9 +1,9 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { ComponentProps, ReactNode } from "react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ResizableBox } from "react-resizable";
-import { getMarkdownImageUrl, resolveMarkdownImageUrl } from "../services/supabaseStorage";
+import { resolveMarkdownImageUrl } from "../services/supabaseStorage";
 
 interface MarkdownViewerProps {
     content: string
@@ -37,31 +37,10 @@ function MarkdownImage({
     src?: string
 }) {
     const initialSrc = resolveImageSrc ? resolveImageSrc(src) : resolveMarkdownImageUrl(src)
-    const [resolvedSrc, setResolvedSrc] = useState(initialSrc)
+    const resolvedSrc = initialSrc
     const [imageSize, setImageSize] = useState({ width: 320, height: 240 })
     const [showFullscreenImage, setShowFullscreenImage] = useState(false)
     const [naturalImageSize, setNaturalImageSize] = useState({ width: 320, height: 240 })
-
-    useEffect(() => {
-        let cancelled = false
-        const nextInitialSrc = resolveImageSrc ? resolveImageSrc(src) : resolveMarkdownImageUrl(src)
-
-        setResolvedSrc(nextInitialSrc)
-
-        if (resolveImageSrc || !src || /^(https?:)?\/\//i.test(src) || src.startsWith('/') || src.startsWith('blob:') || src.startsWith('data:')) {
-            return
-        }
-
-        void getMarkdownImageUrl(src).then((signedUrl) => {
-            if (!cancelled) {
-                setResolvedSrc(signedUrl)
-            }
-        })
-
-        return () => {
-            cancelled = true
-        }
-    }, [resolveImageSrc, src])
 
     const handleImageLoad = (event: React.SyntheticEvent<HTMLImageElement>) => {
         const imageElement = event.currentTarget

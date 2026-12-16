@@ -62,7 +62,6 @@ export default function Sidebar({ isOpen = true }: { isOpen?: boolean }){
             return [
                 { to: '/teacher/dashboard', label: 'Dashboard', icon: 'home' },
                 { to: '/teacher/students', label: 'My Students', icon: 'users' },
-                { to: '/teacher/insights', label: 'Class Insights', icon: 'chart' },
                 { to: '/teacher/quiz', label: 'Generate Quiz', icon: 'document' },
             ]
         }

@@ -2,7 +2,7 @@ import { useParams, Link, useSearchParams } from "react-router-dom"
 import { useEffect, useState, useMemo } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import type { Class, Deck } from "../../types"
-import { DeckCard } from "../../components"
+import DeckCard from '../../components/DeckCard'
 import { classAPI, deckAPI } from "../../services/api"
 import type { AppDispatch, RootState } from "../../store/store"
 import { fetchProgressStats } from "../../store/progressSlice"

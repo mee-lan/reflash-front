@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { Link } from "react-router-dom"
+import { getDemoConfig } from "../../services/requests"
 import { studentProfileAPI } from "../../services/api"
 import type { AppDispatch, RootState } from "../../store/store"
 import { updateUser } from "../../store/authSlice"
@@ -18,6 +19,7 @@ export default function StudentProfile() {
   const [profile, setProfile] = useState<StudentProfileEditData | null>(null)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const [demo, setDemo] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
   const [passwords, setPasswords] = useState(emptyPasswordState)
@@ -27,7 +29,8 @@ export default function StudentProfile() {
       try {
         setLoading(true)
         setError(null)
-        const profileData = await studentProfileAPI.getProfile()
+        const [profileData, config] = await Promise.all([studentProfileAPI.getProfile(), getDemoConfig()])
+        setDemo(config.demo)
         setProfile(profileData)
       } catch (loadError) {
         setError(loadError instanceof Error ? loadError.message : 'Failed to load student profile')
@@ -113,7 +116,7 @@ export default function StudentProfile() {
         <div className="card">
           <div className="card-body text-center py-12">
             <h1 className="mb-3">Profile editing is student-only</h1>
-            <p className="text-neutral-600 mb-6">This frontend currently exposes the new profile endpoint only for student accounts.</p>
+            <p className="text-neutral-600 mb-6">Profiles are available for student accounts.</p>
             <Link to={user?.role === 'TEACHER' ? '/teacher/dashboard' : '/admin/dashboard'} className="btn-primary inline-flex">
               Back to dashboard
             </Link>
@@ -140,7 +143,7 @@ export default function StudentProfile() {
     <div className="container-custom py-8">
       <div className="mb-8">
         <h1 className="mb-2">My Profile</h1>
-        <p className="text-neutral-600">Review your student information and change your password from one place.</p>
+        <p className="text-neutral-600">Review your student information. Shared demo profiles are read-only to keep demo logins available.</p>
       </div>
 
       {error && <div className="alert-error mb-6">{error}</div>}
@@ -149,7 +152,8 @@ export default function StudentProfile() {
       <div className="grid grid-cols-1 gap-6">
         <div className="card">
           <div className="card-body">
-            <form onSubmit={handleSubmit} className="space-y-8">
+            <form onSubmit={handleSubmit}>
+              <fieldset disabled={demo || saving} className="space-y-8">
               <section>
                 <h2 className="text-xl font-semibold text-neutral-900 mb-4">Personal Info</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -233,9 +237,10 @@ export default function StudentProfile() {
 
               <div className="pt-2">
                 <button type="submit" className="btn-primary w-full md:w-auto" disabled={saving}>
-                  {saving ? 'Saving...' : 'Save Profile'}
+                  {demo ? 'Shared demo profile is read-only' : saving ? 'Saving...' : 'Save Profile'}
                 </button>
               </div>
+              </fieldset>
             </form>
           </div>
         </div>

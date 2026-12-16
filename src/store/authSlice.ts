@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import type { ApiResponse, AuthUser, UserRole } from '../types'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
+import { API_URL, csrfHeaders } from '../services/requests'
 const AUTH_STORAGE_KEY = 'reflash-auth'
 
 type AuthState = {
@@ -56,7 +56,7 @@ export const login = createAsyncThunk(
   ) => {
     const credentials = btoa(`${identifier}:${password}`)
 
-    const response = await fetch(`${API_URL}/login`, {
+    const response = await fetch(`${API_URL}/api/auth/login`, {
       method: 'GET',
       headers: {
         Authorization: `Basic ${credentials}`,
@@ -76,7 +76,7 @@ export const login = createAsyncThunk(
 )
 
 export const checkAuth = createAsyncThunk('auth/check', async () => {
-  const response = await fetch(`${API_URL}/isAuthenticated`, {
+  const response = await fetch(`${API_URL}/api/auth/session`, {
     credentials: 'include',
   })
 
@@ -89,7 +89,11 @@ export const checkAuth = createAsyncThunk('auth/check', async () => {
 })
 
 export const logout = createAsyncThunk('auth/logout', async () => {
-  await fetch(`${API_URL}/api/logout`, { credentials: 'include' })
+  const response = await fetch(`${API_URL}/api/auth/logout`, { method: 'POST', credentials: 'include', headers: await csrfHeaders() })
+  if (!response.ok && response.status !== 401) throw new Error('Logout failed. Please try again.')
+  for (const key of Object.keys(window.localStorage)) {
+    if (key.startsWith('reflash-')) window.localStorage.removeItem(key)
+  }
 })
 
 const initialState: AuthState = {

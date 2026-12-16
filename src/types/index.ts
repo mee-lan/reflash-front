@@ -61,9 +61,9 @@ export interface SearchCardResult {
   crtFormatted?: string
 }
 
-export interface SearchTeacherResult extends TeacherUser {}
+export type SearchTeacherResult = TeacherUser
 
-export interface SearchStudentResult extends StudentUser {}
+export type SearchStudentResult = StudentUser
 
 export interface GlobalSearchResult {
   courses: SearchCourseResult[]

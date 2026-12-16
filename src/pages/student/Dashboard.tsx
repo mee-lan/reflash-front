@@ -2,7 +2,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import ClassCard from "../../components/ClassCard";
-import { RelativeTime } from "../../components";
+import RelativeTime from '../../components/RelativeTime'
 import type { Class } from "../../types";
 import { classAPI } from "../../services/api";
 import type { AppDispatch, RootState } from "../../store/store";

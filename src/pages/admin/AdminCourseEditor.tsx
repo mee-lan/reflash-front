@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { adminAPI } from '../../services/api'
 import type { AdminCourseFormData, StudentUser, TeacherUser } from '../../types'
 
@@ -83,19 +83,7 @@ export default function AdminCourseEditor({
     fetchStudents()
   }, [formData.grade])
 
-  useEffect(() => {
-    if (mode !== 'edit' || !initialCourseId) {
-      return
-    }
-
-    const loadInitialCourse = async () => {
-      await handleLoadCourse(initialCourseId)
-    }
-
-    void loadInitialCourse()
-  }, [initialCourseId, mode])
-
-  const handleLoadCourse = async (courseIdOverride?: number) => {
+  const handleLoadCourse = useCallback(async (courseIdOverride?: number) => {
     const parsedCourseId = courseIdOverride ?? initialCourseId ?? null
 
     if (!parsedCourseId) {
@@ -123,7 +111,19 @@ export default function AdminCourseEditor({
     } finally {
       setLoadingCourse(false)
     }
-  }
+  }, [initialCourseId])
+
+  useEffect(() => {
+    if (mode !== 'edit' || !initialCourseId) {
+      return
+    }
+
+    const loadInitialCourse = async () => {
+      await handleLoadCourse(initialCourseId)
+    }
+
+    void loadInitialCourse()
+  }, [handleLoadCourse, initialCourseId, mode])
 
   const toggleTeacher = (teacher: TeacherUser) => {
     setFormData((prev) => {

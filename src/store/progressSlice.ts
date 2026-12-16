@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import { classAPI, deckAPI, flashcardAPI } from '../services/api'
 import type { FlashCard } from '../types'
+import { login, logout } from './authSlice'
 import { Scheduler } from '../services/scheduler'
 
 export interface ProgressStats {
@@ -40,7 +41,7 @@ export const fetchProgressStats = createAsyncThunk(
       const classes = await classAPI.getAllClasses()
       const nowSeconds = Math.floor(Date.now() / 1000)
 
-      let allCards: FlashCard[] = []
+      let allCards: (FlashCard & { isDue: boolean })[] = []
       const deckStatsMap: Record<number, ProgressStats> = {}
 
       for (const cls of classes) {
@@ -94,7 +95,7 @@ export const fetchProgressStats = createAsyncThunk(
           const averageEase = reviewOnly.length > 0 
             ? reviewOnly.reduce((acc, c) => acc + (c.factor || 2500), 0) / reviewOnly.length 
             : 0
-          const dueToday = cardsWithDue.filter(c => (c as any).isDue).length
+          const dueToday = cardsWithDue.filter(c => c.isDue).length
 
           deckStatsMap[deck.id] = {
             totalCards: cardsWithDue.length,
@@ -127,7 +128,7 @@ export const fetchProgressStats = createAsyncThunk(
         ? reviewOnly.reduce((acc, c) => acc + (c.factor || 2500), 0) / reviewOnly.length 
         : 0
 
-      const dueToday = allCards.filter(c => (c as any).isDue).length
+      const dueToday = allCards.filter(c => c.isDue).length
 
       let overallNextDue: number | null = null
       Object.values(deckStatsMap).forEach(stats => {
@@ -155,8 +156,8 @@ export const fetchProgressStats = createAsyncThunk(
         overall: overallStats,
         byDeck: deckStatsMap
       }
-    } catch (error: any) {
-      return rejectWithValue(error.message || 'Failed to fetch progress stats')
+    } catch (error) {
+      return rejectWithValue(error instanceof Error ? error.message : 'Failed to fetch progress stats')
     }
   }
 )
@@ -167,10 +168,14 @@ const progressSlice = createSlice({
   reducers: {
     invalidateProgress: (state) => {
       state.lastFetched = null
+      state.overall = null
+      state.byDeck = {}
     }
   },
   extraReducers: (builder) => {
     builder
+      .addCase(login.fulfilled, () => ({ ...initialState }))
+      .addCase(logout.fulfilled, () => ({ ...initialState }))
       .addCase(fetchProgressStats.pending, (state) => {
         state.loading = true
         state.error = null

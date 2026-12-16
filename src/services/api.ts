@@ -18,7 +18,7 @@ import type {
 } from '../types'
 import { AUTH_STORAGE_KEY } from '../store/authSlice'
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
+import { API_URL as API_BASE_URL, csrfHeaders } from './requests'
 
 function getDeckCacheKey(): string {
   const user = getStoredUser()
@@ -200,7 +200,10 @@ const apiClient = axios.create({
   },
 })
 
-apiClient.interceptors.request.use((config) => {
+apiClient.interceptors.request.use(async (config) => {
+  if (!['get', 'head', 'options'].includes(config.method?.toLowerCase() || 'get')) {
+    for (const [name, value] of Object.entries(await csrfHeaders())) config.headers.set(name, value)
+  }
   const role = getStoredUser()?.role
 
   if (role) {
@@ -339,32 +342,6 @@ export const classAPI = {
     return selectedClass
   },
 
-  createClass: async (classData: {
-    name: string
-    subject: string
-    description?: string
-    color: string
-  }): Promise<Class> => {
-    const user = getStoredUser()
-    const newClass: Class = {
-      id: Date.now(),
-      name: classData.name,
-      subject: classData.subject,
-      description: classData.description || 'Custom class',
-      color: classData.color,
-      classCode: `CLASS${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
-      teacher: {
-        id: user?.role === 'TEACHER' ? user.id : 1,
-        name: user?.role === 'TEACHER' ? getDisplayName(user) : 'Current Teacher',
-      },
-      studentCount: 0,
-      deckCount: 0,
-      createdAt: new Date().toISOString(),
-    }
-
-    cacheClasses([...getCachedClasses(), newClass])
-    return newClass
-  },
 }
 
 export const adminAPI = {
@@ -558,7 +535,6 @@ export const flashcardAPI = {
 
       const notes = Array.isArray(data.mainBody) ? data.mainBody : []
 
-      console.log("Fetched notes for teacher:", notes)
 
       return notes.map((note): FlashCard => ({
         id: note.noteId,
@@ -588,7 +564,6 @@ export const flashcardAPI = {
 
     const flashcards = data.mainBody?.flashcards ?? []
 
-    console.log("Fetched flashcards for student:", flashcards)
 
 
 

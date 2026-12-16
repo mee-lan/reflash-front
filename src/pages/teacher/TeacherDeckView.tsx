@@ -2,7 +2,9 @@ import type { FlashCard, Deck } from "../../types";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { aiAPI, deckAPI, flashcardAPI } from "../../services/api";
-import { AIGenerateButton, MarkdownEditor, MarkdownViewer } from "../../components";
+import AIGenerateButton from '../../components/AIGenerateButton'
+import MarkdownEditor from '../../components/MarkdownEditor'
+import MarkdownViewer from '../../components/MarkdownViewer'
 import { createPendingMarkdownImageToken, getMarkdownImageUrl, resolveMarkdownImageUrl, uploadMarkdownImage } from "../../services/supabaseStorage";
 
 type AIGeneratedCardDraft = {

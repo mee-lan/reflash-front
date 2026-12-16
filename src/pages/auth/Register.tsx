@@ -93,7 +93,7 @@ export default function Register() {
     }
 
     // TODO: Add Redux dispatch for registration
-    console.log('Registration submitted:', formData)
+    // Public registration is disabled; accounts are managed by an administrator.
   }
 
   return (

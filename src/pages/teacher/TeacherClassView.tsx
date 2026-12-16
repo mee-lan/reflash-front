@@ -2,7 +2,7 @@ import { useEffect, useState, useMemo } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { classAPI, deckAPI } from '../../services/api'
 import type { Class, Deck, StudentUser } from '../../types'
-import { TeacherDeckCard } from '../../components'
+import TeacherDeckCard from '../../components/TeacherDeckCard'
 
 export default function TeacherClassView() {
     const { classId } = useParams<{ classId: string }>()

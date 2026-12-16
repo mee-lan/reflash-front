@@ -35,14 +35,6 @@ export default function FlashCard({ card, onRate, buttonValues }: FlashCardProps
         card.queue === 'NEW' ? 'bg-blue-500' : card.queue === 'LEARNING' ? 'bg-orange-500' : 'bg-emerald-500'
 
     useEffect(() => {
-        setIsFlipped(false)
-    }, [card.id])
-
-    useEffect(() => {
-        setCardSize(DEFAULT_CARD_SIZE)
-    }, [card.id])
-
-    useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
             const target = event.target as HTMLElement | null
             const isTypingTarget = target && (

@@ -32,13 +32,6 @@ export default function Login() {
     rememberMe: false,
   })
 
-  useEffect(() => {
-    setFormData(prev => ({
-      ...prev,
-      role: isAdminLogin ? 'ADMINISTRATOR' : (prev.role === 'ADMINISTRATOR' ? 'STUDENT' : prev.role)
-    }))
-  }, [isAdminLogin])
-
   const [errors, setErrors] = useState({
     identifier: '',
     password: '',
@@ -120,6 +113,7 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-neutral-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
+        <Link to="/" className="inline-block mb-6 text-sm">← Project overview & demo accounts</Link>
 
         {/* Logo/Brand */}
         <div className="text-center mb-8">
@@ -215,30 +209,6 @@ export default function Login() {
                   </div>
                 </div>
               )}
-
-              {/* Remember Me & Forgot Password */}
-              <div className="flex items-center justify-between">
-                <div className="flex items-center">
-                  <input
-                    id="rememberMe"
-                    name="rememberMe"
-                    type="checkbox"
-                    checked={formData.rememberMe}
-                    onChange={handleChange}
-                    className="w-4 h-4 text-primary-500 border-neutral-300 rounded focus:ring-primary-500"
-                  />
-                  <label htmlFor="rememberMe" className="ml-2 text-sm text-neutral-700">
-                    Remember me
-                  </label>
-                </div>
-
-                <Link
-                  to="/forgot-password"
-                  className="text-sm text-primary-600 hover:text-primary-700"
-                >
-                  Forgot password?
-                </Link>
-              </div>
 
               {/* Submit Button */}
               <button

@@ -1,25 +1,35 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
-import Login from "./pages/auth/Login"
-import Register from "./pages/auth/Register"
-import { Provider } from "react-redux"
-import { store } from "./store/store"
-import { ProtectedRoute, Layout } from "./components"
-import { Dashboard, ClassView, Progress, StudentProfile } from "./pages/student"
-import DeckStudy from "./pages/student/DeckStudy"
-import DeckBrowse from "./pages/student/DeckBrowse"
-import BrowseSelection from "./pages/student/BrowseSelection"
-import DeckExport from "./pages/student/DeckExport"
-import { TeacherDashboard, TeacherClassView, TeacherDeckView, TeacherStudents, TeacherInsights, TeacherQuizGeneration, TeacherQuizExport } from "./pages/teacher"
-import {
-  AdminDashboard,
-  AdminCreateCoursePage,
-  AdminEditCoursePage,
-  AdminCreateStudentPage,
-  AdminCreateTeacherPage,
-  AdminStudentProfileView,
-  AdminTeacherProfileView,
-} from "./pages/admin"
-import Help from "./pages/Help"
+import AppErrorBoundary from './components/AppErrorBoundary'
+import { lazy, Suspense } from 'react'
+import Onboarding from './pages/Onboarding'
+import { Provider } from 'react-redux'
+import { store } from './store/store'
+import ProtectedRoute from './components/ProtectedRoute'
+import Layout from './components/Layout'
+const Login = lazy(() => import("./pages/auth/Login"))
+const Dashboard = lazy(() => import("./pages/student/Dashboard"))
+const ClassView = lazy(() => import("./pages/student/ClassView"))
+const Progress = lazy(() => import("./pages/student/Progress"))
+const StudentProfile = lazy(() => import("./pages/student/StudentProfile"))
+const DeckStudy = lazy(() => import("./pages/student/DeckStudy"))
+const DeckBrowse = lazy(() => import("./pages/student/DeckBrowse"))
+const BrowseSelection = lazy(() => import("./pages/student/BrowseSelection"))
+const DeckExport = lazy(() => import("./pages/student/DeckExport"))
+const TeacherDashboard = lazy(() => import("./pages/teacher/TeacherDashboard"))
+const TeacherClassView = lazy(() => import("./pages/teacher/TeacherClassView"))
+const TeacherDeckView = lazy(() => import("./pages/teacher/TeacherDeckView"))
+const TeacherStudents = lazy(() => import("./pages/teacher/TeacherStudents"))
+const TeacherInsights = lazy(() => import("./pages/teacher/TeacherInsights"))
+const TeacherQuizGeneration = lazy(() => import("./pages/teacher/TeacherQuizGeneration"))
+const TeacherQuizExport = lazy(() => import("./pages/teacher/TeacherQuizExport"))
+const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"))
+const AdminCreateCoursePage = lazy(() => import("./pages/admin/AdminCreateCoursePage"))
+const AdminEditCoursePage = lazy(() => import("./pages/admin/AdminEditCoursePage"))
+const AdminCreateStudentPage = lazy(() => import("./pages/admin/AdminCreateStudentPage"))
+const AdminCreateTeacherPage = lazy(() => import("./pages/admin/AdminCreateTeacherPage"))
+const AdminStudentProfileView = lazy(() => import("./pages/admin/AdminStudentProfileView"))
+const AdminTeacherProfileView = lazy(() => import("./pages/admin/AdminTeacherProfileView"))
+const Help = lazy(() => import("./pages/Help"))
 
 
 
@@ -35,11 +45,13 @@ function App() {
 function AppRoutes() {
   return (
     <BrowserRouter>
+      <AppErrorBoundary>
+      <Suspense fallback={<div role="status" className="min-h-screen center">Opening Reflash…</div>}>
       <Routes>
-        <Route path="/" element={<Navigate to="/login" replace />}></Route>
-        <Route path="/login" element={<Login />}></Route>
-        <Route path="/admin" element={<Login />}></Route>
-        <Route path="/register" element={<Register />}></Route>
+        <Route path="/" element={<Onboarding />}></Route>
+        <Route path="/login" element={<Login key="standard" />}></Route>
+        <Route path="/admin" element={<Login key="admin" />}></Route>
+        <Route path="/register" element={<Navigate to="/login" replace />}></Route>
         <Route path="/dashboard" element={
           <ProtectedRoute allowedRoles={['STUDENT']}>
             <Layout>
@@ -242,7 +254,10 @@ function AppRoutes() {
             </Layout>
           </ProtectedRoute>
         } />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
+      </AppErrorBoundary>
     </BrowserRouter>
   )
 }
