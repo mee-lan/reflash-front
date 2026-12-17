@@ -17,14 +17,12 @@ See [the backend deployment guide](https://github.com/mee-lan/reflash-backend/bl
 
 ### Landing page walkthrough
 
-The landing page uses an animated workflow preview until a recording is available.
-To replace it, add a public MP4/WebM URL as `VITE_DEMO_VIDEO_URL` at build time,
-then rebuild and deploy. Alternatively, put the file in `public/demo/` and set the
-URL to `/demo/walkthrough.mp4`. The recording loads only when the visitor opens
-it; native video controls provide playback and fullscreen. A failed video falls
-back to the animated preview. Do not put API keys in any `VITE_` variable.
+The landing page plays the bundled trailer inline when it comes into view.
+If the browser blocks sound on scroll, the trailer starts muted and shows a
+Play with sound button. The Watch button in the top bar scrolls to the video
+and starts it with sound. The animated workflow preview appears if the video
+fails to load.
 
-For the combined Render Docker deployment, set `VITE_DEMO_VIDEO_URL` in the
-backend service's environment and redeploy after updating the pinned frontend
-revision in the backend Dockerfile. Use a recording with on-screen labels, and
-include captions if adding narration.
+To replace the trailer, set `VITE_DEMO_VIDEO_URL` to a public MP4 or WebM URL
+at build time. Update the pinned frontend revision in the backend Dockerfile
+when releasing a frontend change to Render.

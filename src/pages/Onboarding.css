@@ -59,18 +59,23 @@
   gap:25px;
   font-size:12px
 }
-.onboarding .rf-plain{
-  background:transparent;
-  border:0;
-  color:var(--ink);
-  padding:8px 0
-}
 .onboarding .rf-outlined{
   border:1px solid var(--ink);
   background:transparent;
   color:var(--ink);
   padding:10px 18px;
-  border-radius:30px
+  border-radius:30px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:40px;
+  font-size:12px;
+  font-weight:600;
+  white-space:nowrap
+}
+.onboarding .rf-outlined:hover{
+  background:var(--soft)
 }
 .onboarding .rf-hero{
   padding:50px 5% 15px;
@@ -519,22 +524,14 @@
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:20px;
+  gap:12px;
   color:var(--muted);
-  font-size:10px;
+  font-size:12px;
   line-height:1.65
 }
 .onboarding .rf-footer b{
   font-weight:600;
   color:var(--ink)
-}
-.onboarding .rf-footer-links{
-  display:flex;
-  gap:16px
-}
-.onboarding .rf-footer a{
-  color:var(--ink);
-  text-decoration:none
 }
 .onboarding.rf-still .rf-float,.onboarding.rf-still .rf-star{
   animation:none
@@ -568,10 +565,10 @@
     padding:19px 6%
   }
   .onboarding .rf-nav-right{
-    gap:10px
+    gap:8px
   }
-  .onboarding .rf-nav-right .rf-plain{
-    display:none
+  .onboarding .rf-nav-right .rf-outlined{
+    padding-inline:10px
   }
   .onboarding .rf-hero{
     padding:35px 6% 10px
@@ -670,11 +667,6 @@
   .onboarding .rf-role p{
     margin:0 0 5px
   }
-  .onboarding .rf-footer{
-    align-items:flex-start;
-    flex-direction:column;
-    gap:12px
-  }
 }
 .onboarding .rf-logo{
   gap:8px;
@@ -701,19 +693,15 @@
   margin:0 5%;
   padding:25px 0
 }
-.onboarding .rf-primary,.onboarding .rf-play-label,.onboarding .rf-pause{
+.onboarding .rf-primary,.onboarding .rf-pause{
   background:#00543f;
   color:#fff
-}
-.onboarding .rf-play-disc{
-  background:#e8f2e2;
-  color:#00543f
 }
 .onboarding .rf-ai{
   background:#e8f2e2;
   border-color:#c9dfbf
 }
-.onboarding .rf-studycard,.onboarding .rf-note,.onboarding .rf-due,.onboarding .rf-backcard,.onboarding .rf-teaser-note,.onboarding .rf-teaser-cards,.onboarding .rf-mini-card,.onboarding .rf-mini-editor{
+.onboarding .rf-studycard,.onboarding .rf-note,.onboarding .rf-due,.onboarding .rf-backcard,.onboarding .rf-mini-card,.onboarding .rf-mini-editor{
   border-color:#bbd4b3
 }
 .onboarding .rf-backcard.second{
@@ -722,17 +710,11 @@
 .onboarding .rf-role{
   background:#f4f8f1
 }
-.onboarding .rf-film-poster{
-  border-color:#d2e3cc
-}
-.onboarding .rf-teaser{
-  background:radial-gradient(ellipse at center,#f9fbf5,#edf5e7)
-}
 .onboarding .rf-shot-badge{
   background:#d7eacb;
   color:#004d3c
 }
-.onboarding .rf-mini-card,.onboarding .rf-teaser-cards{
+.onboarding .rf-mini-card{
   box-shadow:7px 5px 0 #c5deb7
 }
 .onboarding .rf-film-stage{
@@ -745,197 +727,43 @@
   color:#63984f
 }
 .onboarding .rf-film-section{
-  padding:38px 5% 40px;
+  padding:38px 5% 24px;
   border-bottom:1px solid var(--line);
-  position:relative
+  scroll-margin-top:12px
 }
 .onboarding .rf-film-heading{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:12px;
   margin-bottom:22px
 }
-.onboarding .rf-film-heading small{
-  font-size:10px;
-  color:var(--muted)
-}
-.onboarding .rf-film-poster{
-  position:relative;
+.onboarding .rf-inline-video{
   display:block;
   width:100%;
+  aspect-ratio:16 / 9;
+  object-fit:contain;
   border:1px solid var(--line);
   border-radius:16px;
-  padding:0;
-  background:var(--soft);
-  color:var(--ink);
-  overflow:hidden;
-  text-align:left
+  background:#0b362e
 }
-.onboarding .rf-trailer-poster{
-  display:block;
-  width:100%;
-  height:auto;
-  aspect-ratio:16 / 9;
-  max-height:440px;
-  object-fit:contain;
-  background:#f0f3e7
-}
-.onboarding .rf-browser-bar{
-  height:33px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  gap:5px;
-  padding:0 15px;
-  background:var(--panel);
-  font-size:9px;
-  color:var(--muted)
-}
-.onboarding .rf-browser-bar i{
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:var(--line)
-}
-.onboarding .rf-browser-bar span{
-  margin:auto
-}
-.onboarding .rf-teaser{
-  height:250px;
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:40px;
-  background:radial-gradient(ellipse at center,var(--panel),var(--soft));
-  padding:30px 20px 65px
-}
-.onboarding .rf-teaser-note{
-  width:135px;
-  height:136px;
-  border:1px solid var(--ink);
-  background:var(--panel);
-  border-radius:8px;
-  padding:20px;
-  transform:rotate(-8deg);
-  animation:rf-note-move 8s ease-in-out infinite
-}
-.onboarding .rf-teaser-note b{
-  font-size:12px
-}
-.onboarding .rf-teaser-note i{
-  display:block;
-  background:var(--line);
-  height:3px;
-  margin-top:12px
-}
-.onboarding .rf-teaser-arrow{
-  font-size:30px;
-  color:var(--accent);
-  animation:rf-arrow-pulse 8s ease-in-out infinite
-}
-.onboarding .rf-teaser-cards{
-  position:relative;
-  width:145px;
-  height:125px;
-  background:var(--panel);
-  border:1px solid var(--ink);
-  border-radius:9px;
-  padding:17px;
-  transform:rotate(7deg);
-  box-shadow:7px 5px 0 var(--accent);
-  animation:rf-cards-appear 8s ease-in-out infinite
-}
-.onboarding .rf-teaser-cards small{
-  font-size:8px;
-  letter-spacing:1px
-}
-.onboarding .rf-teaser-cards b{
-  display:block;
-  margin-top:20px;
-  font-size:17px;
-  line-height:1.25
-}
-.onboarding .rf-play-label{
-  position:absolute;
-  bottom:18px;
-  left:50%;
-  translate:-50% 0;
-  display:flex;
-  align-items:center;
-  gap:11px;
-  white-space:nowrap;
-  background:var(--ink);
-  color:var(--paper);
-  border-radius:40px;
-  padding:10px 17px;
-  font-size:11px;
-  box-shadow:0 4px 15px #10251b20
-}
-.onboarding .rf-play-label strong{
-  font-weight:500
-}
-.onboarding .rf-play-label small{
-  opacity:.7;
-  font-size:10px
-}
-.onboarding .rf-play-disc{
-  display:grid;
-  place-items:center;
-  width:26px;
-  height:26px;
-  background:var(--accent);
-  color:var(--ink);
-  border-radius:50%;
-  font-size:10px
+.onboarding .rf-inline-video:fullscreen{
+  border:0;
+  border-radius:0
 }
 .onboarding .rf-film-caption{
   display:flex;
-  justify-content:space-between;
-  gap:10px;
-  font-size:10px;
-  color:var(--muted);
-  margin-top:12px
-}
-.onboarding .rf-modal-shade{
-  position:absolute;
-  inset:0;
-  background:#0b1815c9;
-  z-index:10;
-  display:flex;
-  justify-content:center;
   align-items:center;
-  padding:20px;
-  border-radius:10px
+  justify-content:flex-end;
+  min-height:40px;
+  margin-top:8px
 }
 .onboarding [hidden]{
   display:none!important
 }
 .onboarding .rf-player{
   width:100%;
-  max-width:790px;
   background:var(--paper);
   border:1px solid var(--line);
   border-radius:14px;
   overflow:hidden;
-  color:var(--ink);
-  box-shadow:0 15px 60px #0004
-}
-.onboarding .rf-player-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:12px 18px;
-  border-bottom:1px solid var(--line);
-  font-size:12px
-}
-.onboarding .rf-player-close{
-  border:0;
-  background:none;
-  color:var(--ink);
-  padding:6px 10px;
-  font-size:20px
+  color:var(--ink)
 }
 .onboarding .rf-film-stage{
   height:220px;
@@ -1043,38 +871,8 @@
   font-size:9px;
   color:var(--muted)
 }
-.onboarding.rf-still .rf-teaser-note,.onboarding.rf-still .rf-teaser-arrow,.onboarding.rf-still .rf-teaser-cards,.onboarding.rf-still .rf-shot{
+.onboarding.rf-still .rf-shot{
   animation:none
-}
-@keyframes rf-note-move{
-  0%,100%{
-    translate:0 0;
-    rotate:0deg
-  }
-  45%,70%{
-    translate:12px -5px;
-    rotate:4deg
-  }
-}
-@keyframes rf-arrow-pulse{
-  0%,100%{
-    opacity:.4;
-    translate:-5px 0
-  }
-  50%{
-    opacity:1;
-    translate:5px 0
-  }
-}
-@keyframes rf-cards-appear{
-  0%,100%{
-    translate:0 5px;
-    rotate:0deg
-  }
-  50%{
-    translate:0 -7px;
-    rotate:-5deg
-  }
 }
 @keyframes rf-shot-in{
   from{
@@ -1087,47 +885,11 @@
   }
 }
 @media(prefers-reduced-motion:reduce){
-  .onboarding .rf-teaser-note,.onboarding .rf-teaser-arrow,.onboarding .rf-teaser-cards,.onboarding .rf-shot{
+  .onboarding .rf-shot{
     animation:none
   }
 }
 @container(max-width:580px){
-  .onboarding .rf-film-heading{
-    align-items:flex-start;
-    flex-direction:column
-  }
-  .onboarding .rf-teaser{
-    gap:15px;
-    height:220px;
-    padding:25px 18px 65px
-  }
-  .onboarding .rf-teaser-note{
-    width:91px;
-    height:110px;
-    padding:13px
-  }
-  .onboarding .rf-teaser-note b{
-    font-size:10px
-  }
-  .onboarding .rf-teaser-cards{
-    width:105px;
-    height:110px;
-    padding:13px
-  }
-  .onboarding .rf-teaser-cards b{
-    font-size:14px;
-    margin-top:14px
-  }
-  .onboarding .rf-teaser-arrow{
-    font-size:22px
-  }
-  .onboarding .rf-film-caption{
-    flex-direction:column;
-    gap:5px
-  }
-  .onboarding .rf-modal-shade{
-    padding:8px
-  }
   .onboarding .rf-film-stage{
     height:190px;
     padding:12px
@@ -1141,10 +903,6 @@
   }
   .onboarding .rf-shot-title{
     font-size:22px
-  }
-  .onboarding .rf-player-head{
-    padding:8px 10px;
-    font-size:11px
   }
   .onboarding .rf-player-controls{
     padding:10px;
@@ -1162,7 +920,7 @@
     padding:0 10px 10px
   }
 }
-/* Production layout, semantic dialog and keyboard controls. */
+/* Production layout and keyboard controls. */
 .onboarding{
   border-radius:0;
   overflow:clip;
@@ -1181,44 +939,6 @@
   align-items:center;
   justify-content:center
 }
-.onboarding .rf-nav-right a{
-  font-size:12px
-}
-.onboarding .rf-video-dialog{
-  margin:auto;
-  border:0;
-  border-radius:16px;
-  background:transparent;
-  padding:0;
-  width:min(790px,calc(100% - 28px));
-  max-height:calc(100dvh - 36px);
-  color:var(--ink)
-}
-.onboarding .rf-video-dialog::backdrop{
-  background:#0b241ed1;
-  backdrop-filter:blur(5px)
-}
-.onboarding .rf-player{
-  border:1px solid var(--line);
-  width:100%;
-  max-width:none
-}
-.onboarding .rf-player-head h3{
-  font-size:13px;
-  font-weight:600
-}
-.onboarding .rf-player-close{
-  display:grid;
-  place-items:center;
-  min-width:40px;
-  min-height:40px
-}
-.onboarding .rf-player video{
-  display:block;
-  width:100%;
-  max-height:70dvh;
-  background:#152820
-}
 .onboarding .rf-pause{
   display:flex;
   align-items:center;
@@ -1228,10 +948,6 @@
 .onboarding .rf-private{
   display:flex;
   gap:5px;
-  align-items:center
-}
-.onboarding .rf-footer-links{
-  flex-wrap:wrap;
   align-items:center
 }
 .onboarding .rf-motion{
@@ -1275,9 +991,6 @@
 .onboarding .rf-film-stage{
   height:260px
 }
-.onboarding .rf-teaser-note,.onboarding .rf-teaser-arrow,.onboarding .rf-teaser-cards{
-  animation-iteration-count:3
-}
 .onboarding .rf-float{
   animation-iteration-count:4
 }
@@ -1296,9 +1009,6 @@
   }
   .onboarding .rf-flow{
     flex-wrap:wrap
-  }
-  .onboarding .rf-video-dialog{
-    width:calc(100% - 16px)
   }
 }
 @media(prefers-reduced-motion:reduce){
