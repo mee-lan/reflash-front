@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom'
 import { Layers, LockKeyhole, Pause, Play, X } from 'lucide-react'
+import trailer from '../assets/reflash-launch-trailer.mp4'
+import trailerPoster from '../assets/reflash-launch-poster.jpg'
 import type { AppDispatch } from '../store/store'
 import { login, logout } from '../store/authSlice'
 import { getDemoConfig } from '../services/requests'
 import './Onboarding.css'
 
-// Optional public MP4/WebM URL, or a file in public/demo/.
-const videoUrl = import.meta.env.VITE_DEMO_VIDEO_URL?.trim() as string | undefined
+const videoUrl = import.meta.env.VITE_DEMO_VIDEO_URL?.trim() || trailer
 const chapters = [
   { icon: '▱', role: 'Teacher', title: 'Start with a lesson.', object: 'Networking essentials', badge: 'New deck', detail: 'Create a home for your flashcards.', label: 'Create' },
   { icon: '✦', role: 'Teacher + AI', title: 'Notes become practice.', object: 'DNS translates domain names…', badge: 'Generate', detail: 'Review the AI draft before saving.', label: 'AI draft' },
@@ -24,7 +25,7 @@ function Walkthrough() {
   const [playing, setPlaying] = useState(false)
   const [seconds, setSeconds] = useState(0)
   const [videoError, setVideoError] = useState(false)
-  const hasVideo = Boolean(videoUrl) && !videoError
+  const hasVideo = !videoError
   const chapter = chapters[Math.min(4, Math.floor(seconds / 12))]
   useEffect(() => {
     if (!open || !playing || hasVideo || seconds >= 60) return
@@ -40,29 +41,26 @@ function Walkthrough() {
     video.current?.pause(); setPlaying(false); setOpen(false)
   }
   function togglePlayback() {
-    if (hasVideo && video.current) {
-      if (video.current.paused) void video.current.play().catch(() => setPlaying(false))
-      else video.current.pause()
-    } else {
-      if (seconds >= 60) { setSeconds(0); setPlaying(true) }
-      else setPlaying(value => !value)
-    }
+    if (seconds >= 60) { setSeconds(0); setPlaying(true) }
+    else setPlaying(value => !value)
   }
   return <section className="rf-film-section" id="walkthrough" aria-labelledby="walkthrough-heading">
     <div className="rf-film-heading"><h2 id="walkthrough-heading">See Reflash in motion.</h2><small>A lesson. A deck. A little more remembered.</small></div>
     <button className="rf-film-poster" onClick={show} aria-label={hasVideo ? 'Watch the Reflash walkthrough' : 'Open the animated workflow preview'}>
-      <span className="rf-browser-bar" aria-hidden="true"><i /><i /><i /><span>reflash / the walkthrough</span></span>
-      <span className="rf-teaser" aria-hidden="true"><span className="rf-teaser-note"><b>Networking notes</b><i /><i /><i style={{ width: '65%' }} /></span><span className="rf-teaser-arrow">✦ →</span><span className="rf-teaser-cards"><small>READY TO RECALL</small><b>What does<br />DNS do?</b></span><span className="rf-play-label"><span className="rf-play-disc"><Play size={12} fill="currentColor" /></span><strong>{hasVideo ? 'Watch the walkthrough' : 'Preview the flow'}</strong><small>{hasVideo ? 'Play video' : '60 sec'}</small></span></span>
+      {hasVideo
+        ? <img className="rf-trailer-poster" src={trailerPoster} alt="" width={1920} height={1080} loading="lazy" decoding="async" />
+        : <span className="rf-teaser" aria-hidden="true"><span className="rf-teaser-note"><b>Networking notes</b><i /><i /><i style={{ width: '65%' }} /></span><span className="rf-teaser-arrow">✦ →</span><span className="rf-teaser-cards"><small>READY TO RECALL</small><b>What does<br />DNS do?</b></span></span>}
+      <span className="rf-play-label" aria-hidden="true"><span className="rf-play-disc"><Play size={12} fill="currentColor" /></span><strong>{hasVideo ? 'Watch the walkthrough' : 'Preview the flow'}</strong><small>{hasVideo ? '0:27' : '1:00'}</small></span>
     </button>
-    <div className="rf-film-caption"><span>Create → Practice → Remember</span><span>{hasVideo ? 'Play when you’re ready' : 'Animated preview · Demo video coming soon'}</span></div>
+    <div className="rf-film-caption"><span>Create → Practice → Remember</span></div>
     <dialog className="rf-video-dialog" ref={dialog} onClose={close} onCancel={close} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }} aria-labelledby="rf-video-title">
       <div className="rf-player">
         <div className="rf-player-head"><h3 id="rf-video-title">One lesson. The whole flow.</h3><button className="rf-player-close" aria-label="Close walkthrough" onClick={() => dialog.current?.close()}><X size={20} /></button></div>
-        {open && (hasVideo ? <video ref={video} src={videoUrl} controls playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => { setVideoError(true); setPlaying(false); setSeconds(0) }} aria-label="Reflash application walkthrough" /> : <>
+        {open && (hasVideo ? <video ref={video} src={videoUrl} poster={trailerPoster} controls autoPlay playsInline preload="metadata" onError={() => setVideoError(true)} aria-label="Reflash application walkthrough" /> : <>
           <div className="rf-film-stage"><div className="rf-shot" key={chapter.label}><div className="rf-shot-icon" aria-hidden="true">{chapter.icon}</div><div><span className="rf-shot-label">{chapter.role}</span><h3 className="rf-shot-title">{chapter.title}</h3><div className="rf-shot-object"><span>{chapter.object}</span><span className="rf-shot-badge">{chapter.badge}</span></div><p className="rf-shot-sub">{chapter.detail}</p></div></div></div>
           <div className="rf-player-controls"><button className="rf-pause" onClick={togglePlayback}>{playing && seconds < 60 ? <Pause size={12} /> : <Play size={12} />}{playing && seconds < 60 ? 'Pause' : seconds >= 60 ? 'Replay' : 'Play'}</button><input className="rf-scrub" type="range" min="0" max="60" value={Math.floor(seconds)} step="1" onChange={e => setSeconds(Number(e.target.value))} aria-label="Preview position in seconds" /><span>{seconds >= 60 ? '1:00' : `0:${String(Math.floor(seconds)).padStart(2, '0')}`} / 1:00</span></div>
           <div className="rf-chapters" aria-label="Workflow chapters">{chapters.map((item, index) => <button className="rf-chapter" key={item.label} aria-pressed={chapter === item} onClick={() => setSeconds(index * 12)}>{item.label}</button>)}</div>
-          <p className="rf-storyboard-note">{videoError ? 'Video unavailable. Explore the animated preview instead.' : 'Animated workflow preview. The recorded demo is coming soon.'}</p>
+          <p className="rf-storyboard-note">Video unavailable. You can still explore the animated preview.</p>
         </>)}
       </div>
     </dialog>

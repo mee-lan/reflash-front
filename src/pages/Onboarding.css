@@ -772,6 +772,15 @@
   overflow:hidden;
   text-align:left
 }
+.onboarding .rf-trailer-poster{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  max-height:440px;
+  object-fit:contain;
+  background:#f0f3e7
+}
 .onboarding .rf-browser-bar{
   height:33px;
   border-bottom:1px solid var(--line);
