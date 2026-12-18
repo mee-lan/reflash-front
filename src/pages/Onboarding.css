@@ -131,6 +131,19 @@
   font-size:12px;
   font-weight:600
 }
+.onboarding .rf-demo-link{
+  gap:7px;
+  box-shadow:0 4px 12px #004d3c26
+}
+.onboarding:not(.rf-still) .rf-demo-link{
+  animation:rf-demo-cue .9s ease-out .65s 1
+}
+@keyframes rf-demo-cue{
+  40%{
+    scale:1.045;
+    box-shadow:0 0 0 7px #679e5130,0 7px 18px #004d3c29
+  }
+}
 .onboarding .rf-secondary{
   border:1px solid var(--line);
   border-radius:30px;
@@ -362,7 +375,8 @@
   font-size:17px
 }
 .onboarding .rf-roles{
-  padding:40px 5% 35px
+  padding:40px 5% 35px;
+  scroll-margin-top:16px
 }
 .onboarding .rf-role-head{
   display:flex;
@@ -383,17 +397,42 @@
 .onboarding .rf-role-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:15px
+  gap:15px;
+  border-radius:15px
+}
+.onboarding .rf-roles:target .rf-role-grid{
+  background:#e9f2e4;
+  box-shadow:0 0 0 8px #e9f2e4,0 0 0 9px #cedfc8
 }
 .onboarding .rf-role{
-  background:var(--soft);
-  border-radius:13px;
+  position:relative;
+  background:#f4f8f1;
+  border:1px solid #d5e4d0;
+  border-radius:14px;
   padding:18px 17px 16px;
-  transition:box-shadow .25s,transform .25s
+  transition:background-color .2s,border-color .2s,box-shadow .2s,translate .2s,scale .2s
 }
-.onboarding .rf-role.rf-selected{
-  box-shadow:0 0 0 2px var(--accent);
-  transform:translateY(-4px)
+.onboarding .rf-role:has(.rf-role-button:focus-visible){
+  background:var(--panel);
+  outline:2px solid var(--accent);
+  outline-offset:3px
+}
+.onboarding .rf-role:has(.rf-role-button:active){
+  border-color:var(--accent);
+  background:var(--panel)
+}
+@media(hover:hover) and (pointer:fine){
+  .onboarding .rf-role:hover:has(.rf-role-button:not(:disabled)){
+    background:var(--panel);
+    border-color:#8fb688;
+    box-shadow:0 9px 24px #004d3c18
+  }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .onboarding:not(.rf-still) .rf-role:hover:has(.rf-role-button:not(:disabled)){
+    translate:0 -4px;
+    scale:1.015
+  }
 }
 .onboarding .rf-mini-art{
   height:100px;
@@ -495,19 +534,57 @@
   margin:5px 0 17px
 }
 .onboarding .rf-role-button{
-  font-size:11px;
+  font-size:12px;
+  font-weight:650;
   background:none;
   border:0;
   padding:0;
   color:var(--ink);
   display:flex;
+  align-items:center;
   justify-content:space-between;
+  gap:8px;
   width:100%;
   text-align:left
 }
+.onboarding .rf-role-button::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  border-radius:inherit
+}
+.onboarding .rf-role-arrow{
+  flex:none;
+  box-sizing:content-box;
+  padding:6px;
+  background:#e2efdd;
+  color:var(--ink);
+  border-radius:50%;
+  transition:background-color .2s,color .2s
+}
+.onboarding .rf-role:has(.rf-role-button:focus-visible) .rf-role-arrow,
+.onboarding .rf-role:has(.rf-role-button:active) .rf-role-arrow{
+  background:var(--ink);
+  color:white
+}
+@media(hover:hover) and (pointer:fine){
+  .onboarding .rf-role:hover:has(.rf-role-button:not(:disabled)) .rf-role-arrow{
+    background:var(--ink);
+    color:white
+  }
+}
 .onboarding .rf-private{
-  font-size:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:11px;
   color:var(--muted)
+}
+.onboarding .rf-private .rf-role-arrow{
+  color:var(--muted);
+  background:#eaf0e7
 }
 .onboarding .rf-demo-note{
   font-size:10px;
@@ -654,15 +731,27 @@
   }
   .onboarding .rf-role{
     display:grid;
-    grid-template-columns:105px 1fr;
-    column-gap:15px;
+    grid-template-columns:minmax(70px,29%) minmax(0,1fr);
+    column-gap:12px;
     align-items:center;
     padding:15px
   }
   .onboarding .rf-mini-art{
     grid-row:1/4;
     margin:0;
-    height:90px
+    height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:center
+  }
+  .onboarding .rf-mini-card,.onboarding .rf-mini-editor,.onboarding .rf-network{
+    flex:none;
+    scale:.6
+  }
+  .onboarding .rf-mini-check{
+    right:0;
+    top:13px;
+    scale:.73
   }
   .onboarding .rf-role p{
     margin:0 0 5px
@@ -706,9 +795,6 @@
 }
 .onboarding .rf-backcard.second{
   background:#cce1bf
-}
-.onboarding .rf-role{
-  background:#f4f8f1
 }
 .onboarding .rf-shot-badge{
   background:#d7eacb;
@@ -945,11 +1031,6 @@
   justify-content:center;
   gap:5px
 }
-.onboarding .rf-private{
-  display:flex;
-  gap:5px;
-  align-items:center
-}
 .onboarding .rf-motion{
   border:0;
   background:none;
@@ -981,6 +1062,10 @@
 .onboarding :focus-visible{
   outline:3px solid #679e51;
   outline-offset:4px
+}
+.onboarding .rf-role-button:focus-visible,
+.onboarding .rf-roles:target:focus-visible{
+  outline:none
 }
 .onboarding .rf-studycard{
   backface-visibility:hidden

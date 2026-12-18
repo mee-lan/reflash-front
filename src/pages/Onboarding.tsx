@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { useDispatch } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom'
-import { Layers, LockKeyhole, Pause, Play, Volume2 } from 'lucide-react'
+import { ArrowUpRight, Layers, LockKeyhole, Pause, Play, Volume2 } from 'lucide-react'
 import trailer from '../assets/reflash-launch-trailer.mp4'
 import trailerPoster from '../assets/reflash-launch-poster.jpg'
 import type { AppDispatch } from '../store/store'
@@ -163,7 +163,10 @@ export default function Onboarding() {
         <p className="rf-eyebrow">Small sessions. Lasting knowledge.</p>
         <h1 id="landing-title">Less cramming.<br />More <em>remembering.</em></h1>
         <p className="rf-sub">Flashcards that bring learning back. Right on time.</p>
-        <div className="rf-actions"><a className="rf-primary" href="#roles">Explore the demo ↗</a><button className="rf-secondary" onClick={() => setFlipped(!flipped)}>Try a flashcard ⤵</button></div>
+        <div className="rf-actions">
+          <a className="rf-primary rf-demo-link" href="#roles">Explore the demo <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <button className="rf-secondary" onClick={() => setFlipped(!flipped)}>Try a flashcard ⤵</button>
+        </div>
         <div className="rf-scene" aria-label="Interactive flashcard with illustrated study notes">
           <div className="rf-orbit" aria-hidden="true" /><span className="rf-star" aria-hidden="true">✳</span><span className="rf-tiny" aria-hidden="true">✦</span>
           <div className="rf-note rf-float" aria-hidden="true"><b>My notes</b><div className="rf-note-line" /><div className="rf-note-line" /><div className="rf-note-line short" /><div className="rf-note-line" /></div>
@@ -178,11 +181,39 @@ export default function Onboarding() {
       </section>
       <div className="rf-flow"><span><i>▱</i> Create a deck</span><span aria-hidden="true">→</span><span><i>↻</i> Practice recall</span><span aria-hidden="true">→</span><span><i>✳</i> Review on time</span></div>
       <Walkthrough section={walkthroughSection} video={walkthroughVideo} motion={motion} />
-      <section className="rf-roles" id="roles" aria-labelledby="roles-heading"><div className="rf-role-head"><h2 id="roles-heading">Your side of the classroom.</h2><small>{demo ? 'No signup. Just explore.' : 'Choose your perspective.'}</small></div><div className="rf-role-grid">
-        <article className="rf-role"><div className="rf-mini-art" aria-hidden="true"><div className="rf-mini-card">Aa</div><div className="rf-mini-check">✓</div></div><h3>Student</h3><p>Learn. Flip. Remember.</p>{demo ? <button className="rf-role-button" disabled={busy !== null} onClick={() => enterDemo('STUDENT')}>{busy === 'STUDENT' ? 'Opening demo…' : 'Try student demo'}<span>↗</span></button> : <Link className="rf-role-button" to="/login">Student sign in ↗</Link>}</article>
-        <article className="rf-role"><div className="rf-mini-art" aria-hidden="true"><div className="rf-mini-editor"><i /><i /><i style={{ width: '60%' }} /><b>✦</b></div></div><h3>Teacher</h3><p>Create. Share. Inspire.</p>{demo ? <button className="rf-role-button" disabled={busy !== null} onClick={() => enterDemo('TEACHER')}>{busy === 'TEACHER' ? 'Opening demo…' : 'Try teacher demo'}<span>↗</span></button> : <Link className="rf-role-button" to="/login">Teacher sign in ↗</Link>}</article>
-        <article className="rf-role"><div className="rf-mini-art" aria-hidden="true"><div className="rf-network"><div className="rf-person">▦</div><div className="rf-person">●</div><div className="rf-person">●</div><div className="rf-person">●</div><div className="rf-person">●</div></div></div><h3>Administrator</h3><p>Connect the classroom.</p><span className="rf-private"><LockKeyhole size={12} /> Private access</span></article>
-      </div>{error && <p className="onboarding-error" role="alert">{error}</p>}<div className="rf-demo-note"><span>Fictional data · Resets on restart · Use sample material only.</span><span>First visit may take a minute.</span></div></section>
+      <section className="rf-roles" id="roles" aria-labelledby="roles-heading" tabIndex={-1}>
+        <div className="rf-role-head"><h2 id="roles-heading">Your side of the classroom.</h2><small>{demo ? 'No signup. Just explore.' : 'Choose your perspective.'}</small></div>
+        <div className="rf-role-grid">
+          <article className="rf-role">
+            <div className="rf-mini-art" aria-hidden="true"><div className="rf-mini-card">Aa</div><div className="rf-mini-check">✓</div></div>
+            <h3>Student</h3>
+            <p>Learn. Flip. Remember.</p>
+            {demo
+              ? <button type="button" className="rf-role-button" disabled={busy !== null} onClick={() => enterDemo('STUDENT')}>
+                  {busy === 'STUDENT' ? 'Opening student demo…' : 'Try student demo'} <ArrowUpRight className="rf-role-arrow" size={22} aria-hidden="true" />
+                </button>
+              : <Link className="rf-role-button" to="/login">Student sign in <ArrowUpRight className="rf-role-arrow" size={22} aria-hidden="true" /></Link>}
+          </article>
+          <article className="rf-role">
+            <div className="rf-mini-art" aria-hidden="true"><div className="rf-mini-editor"><i /><i /><i style={{ width: '60%' }} /><b>✦</b></div></div>
+            <h3>Teacher</h3>
+            <p>Create. Share. Inspire.</p>
+            {demo
+              ? <button type="button" className="rf-role-button" disabled={busy !== null} onClick={() => enterDemo('TEACHER')}>
+                  {busy === 'TEACHER' ? 'Opening teacher demo…' : 'Try teacher demo'} <ArrowUpRight className="rf-role-arrow" size={22} aria-hidden="true" />
+                </button>
+              : <Link className="rf-role-button" to="/login">Teacher sign in <ArrowUpRight className="rf-role-arrow" size={22} aria-hidden="true" /></Link>}
+          </article>
+          <article className="rf-role">
+            <div className="rf-mini-art" aria-hidden="true"><div className="rf-network"><div className="rf-person">▦</div><div className="rf-person">●</div><div className="rf-person">●</div><div className="rf-person">●</div><div className="rf-person">●</div></div></div>
+            <h3>Administrator</h3>
+            <p>Connect the classroom.</p>
+            <span className="rf-private">Private access <LockKeyhole className="rf-role-arrow" size={19} aria-hidden="true" /></span>
+          </article>
+        </div>
+        {error && <p className="onboarding-error" role="alert">{error}</p>}
+        <div className="rf-demo-note"><span>Fictional data · Resets on restart · Use sample material only.</span><span>First visit may take a minute.</span></div>
+      </section>
       <footer className="rf-footer"><b>Reflash</b><span>Milan Gyawali</span></footer>
     </div>
   </main>

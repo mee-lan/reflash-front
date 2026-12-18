@@ -1,8 +1,28 @@
 # Reflash
 
-Reflash is a spaced-repetition learning platform. Teachers turn lessons into flashcard decks, and students rate how well they remember each answer to schedule their next review.
+Reflash is a spaced-repetition learning platform for classrooms. It turns course material into short study sessions students can return to over time.
 
-**[Open the live app](https://reflash-app.onrender.com/)** · [Watch the 27-second trailer](https://reflash-app.onrender.com/#walkthrough) · [Backend repository](https://github.com/mee-lan/reflash-backend)
+Teachers create flashcard decks for their courses. They can write cards by hand or use Gemini to draft questions and answers from lesson notes, then edit the drafts and add images before saving them.
+
+Students try to answer each card from memory, reveal the answer, and rate their recall. Reflash uses that rating to schedule the next review. Harder cards come back sooner, while well-remembered cards are spaced farther apart. Students can see what’s due and track their progress across study sessions.
+
+<https://reflash-app.onrender.com/>
+
+## Architecture
+
+![Platform-independent deployment design. Docker packages the React frontend with Spring Boot, which serves the UI and API and connects to PostgreSQL, Gemini, and Supabase Storage.](.github/assets/architecture.svg)
+
+The diagram shows the deployment design. The linked demo uses a resettable in-memory database.
+
+## Tech stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, TypeScript, Redux Toolkit |
+| Build and packaging | GitHub, Vite, Node.js 22, Maven, Docker |
+| Backend | Java 21, Spring Boot |
+| Database | PostgreSQL (deployment design) |
+| Integrations | Google Gemini for flashcard drafts, Supabase Storage for uploaded images |
 
 ## Try it in a minute
 
@@ -11,12 +31,6 @@ Reflash is a spaced-repetition learning platform. Teachers turn lessons into fla
 3. Select **Try teacher demo** to explore deck editing, draft flashcards from sample notes with Gemini, or add an image to a card.
 
 The public demo uses fictional data and offers one-click sign-in. The first request may take about a minute while the free host starts. Demo edits and progress reset when the app restarts.
-
-## Project and contribution
-
-Reflash was a seventh-semester team project at IOE Pulchowk Campus. **Milan Gyawali** built most of the frontend with help from teammates and contributed to the backend and frontend–backend integration.
-
-The frontend uses React, TypeScript, Vite, and Redux Toolkit. Spring Boot serves the production frontend and API from one Docker service on Render. The demo uses H2 for its resettable data, Supabase Storage for uploaded images, and Gemini for optional teacher draft generation.
 
 ## Run the frontend locally
 
