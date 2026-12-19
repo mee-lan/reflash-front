@@ -6,9 +6,9 @@ Teachers create flashcard decks for their courses. They can write cards by hand 
 
 Students try to answer each card from memory, reveal the answer, and rate their recall. Reflash uses that rating to schedule the next review. Harder cards come back sooner, while well-remembered cards are spaced farther apart. Students can see what’s due and track their progress across study sessions.
 
-<https://reflash.nicecliff-e987959d.japaneast.azurecontainerapps.io/>
+<https://reflash.milangyawali.com.np/>
 
-The Azure preview scales to zero when idle, so the first request can take longer.
+The demo scales to zero when idle, so the first request can take longer.
 
 ## Architecture
 
